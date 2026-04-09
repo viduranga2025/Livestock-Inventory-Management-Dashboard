@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriLive - Livestock Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <h2><i class="fa-solid fa-cow"></i> AgriLive</h2>
+            <nav>
+                <button class="active"><i class="fa-solid fa-list"></i> Inventory</button>
+                <button><i class="fa-solid fa-wheat-awn"></i> Feed Stock</button>
+                <button><i class="fa-solid fa-vial"></i> Health Logs</button>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header>
+                <h1>Livestock Inventory</h1>
+                <button class="add-btn" onclick="toggleModal()"><i class="fa-solid fa-plus"></i> Add Animal</button>
+            </header>
+
+            <div class="stats-row">
+                <div class="stat-card"><h3>Total Animals</h3><p id="totalCount">0</p></div>
+                <div class="stat-card"><h3>Next Vaccination</h3><p>Tomorrow</p></div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tag ID</th>
+                        <th>Type</th>
+                        <th>Breed</th>
+                        <th>Last Fed</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="animalTable">
+                    </tbody>
+            </table>
+        </main>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h3>Add New Animal</h3>
+            <input type="text" id="tagId" placeholder="Tag ID (e.g. COW-001)">
+            <select id="animalType">
+                <option value="Cow">Cow</option>
+                <option value="Goat">Goat</option>
+                <option value="Chicken">Chicken</option>
+            </select>
+            <input type="text" id="breed" placeholder="Breed">
+            <button onclick="addAnimal()">Save Entry</button>
+            <button onclick="toggleModal()" class="close-btn">Cancel</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
